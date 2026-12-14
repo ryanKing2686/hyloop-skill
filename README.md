@@ -8,21 +8,23 @@ HyLoop records on Apple Watch and transcribes on iPhone. With this skill, your M
 
 ## Get started
 
-You’ll need HyLoop on iPhone with the **Mac** button next to **Watch**, a Mac running macOS 14 or later (Apple silicon or Intel), and an assistant that can install skills and run tools on that Mac. Keep the iPhone and Mac on the same local network.
+You’ll need HyLoop on iOS 18 or later, a Mac running macOS 12 Monterey or later (Apple silicon or Intel), and an assistant that can run tools on that Mac. Your assistant may require a newer system. Keep both devices on the same local network.
 
-Connector **0.2.2** uses the updated iPhone app's four-digit connection check. Install it together with the matching iPhone update. Saved pairing entries are not deleted. Some Mac installations may need an explicit reconnect after updating the executable; see the Keychain note below.
+**Connector 0.2.4** works with the existing four-digit iPhone pairing page (protocol 3). The phone and connector can have different version numbers. If the assistant previously received digits while the iPhone kept waiting, update the entire Skill including the Mac executable. The first connection command now requests confirmation on the phone.
 
-1. **Install and check.** In HyLoop on iPhone, tap **Mac → Copy installation message** and send it to your local Mac assistant. The message contains the public repository link, without a pairing secret. The assistant installs the full Skill and checks the bundled connector with `doctor`.
-2. **Compare four digits.** Keep HyLoop's Mac page open on the same Wi-Fi. The assistant runs `connect`, then displays the four digits in chat before starting the separate wait command. Compare them with your iPhone; nothing needs to be copied or typed.
-3. **Allow the scope.** If the digits match, choose the recordings you want to share and tap **Allow connection and sharing**. If they differ, decline. Transcripts, marks, Me labels and eligible summaries are included; audio, location and health stay off unless enabled separately. Your assistant confirms whether the pairing was saved and the phone answered.
+1. **Open the Mac page in HyLoop.** The iPhone is ready for requests once it says it is waiting for your Mac. Leave it open. Tap **Copy installation message** and send it to your local assistant. If already installed, just ask your assistant to connect.
+2. **Compare four digits.** Check the Mac name and compare all four digits in the chat and on the iPhone page. No typing is needed. If the digits differ, decline. If the assistant hasn't shown them, ask it to show the digits for the current request.
+3. **Choose what to share.** If the digits match, review the recording dates and tap **Allow connection and sharing**. Transcripts, marks, Me labels and eligible summaries are included. Audio, location and health stay off unless enabled separately. Your assistant checks that the sharing service answers.
 
-If several phones are found, expand **Connection options → This iPhone** to identify yours. A connection check lasts up to two minutes; after it expires, tap **Allow new connection** before trying again. The installation message itself does not expire.
+If several phones appear, select your phone’s `HyLoop · XXXX` label. Older apps show it under **Connection options → This iPhone**. This label only identifies the phone during discovery. Always compare the separate four digits.
 
-The old `pair --stdin` command remains available only for explicitly connecting an older iPhone that still provides a temporary invitation. Updating the Skill does not add the new connection page to an older phone. Keep an existing working connection when updating; do not erase it to resolve a temporary network problem.
+Leave the phone alone while it is waiting. A check lasts up to two minutes. If it expires, reopen the Mac page and ask the assistant to connect again. On older apps, **Allow new connection** resets the current request. You only need it to start over.
+
+The old `pair --stdin` command remains available for an older iPhone that still provides a temporary invitation. Updating the Skill does not add the four-digit connection page to an older phone.
 
 Use **Recording location** for eligible area names. For health or activity questions, enable **Health and activity** in the Mac panel, and turn on the relevant sources and **Share with AI** under **Body & Location** on iPhone.
 
-With Skill 0.1.6 and iPhone build 38, choose **Area names and coordinates** under **Recording location** to include saved locations with transcripts. Asking for recent recordings uses the latest 24 hours by default. **Original audio** is off by default. Turn it on and ask the assistant to download today's recordings or another date's recordings as original M4A files.
+Choose **Area names and coordinates** under **Recording location** to include saved coordinates. Recent recordings default to the latest 24 hours. To download audio, enable **Original audio** and ask for specific recordings. Archived hour segments are extracted as WAV.
 
 ## Try asking
 
@@ -41,10 +43,10 @@ HyLoop remembers the approved Mac and your sharing preference. Keep the iPhone u
 
 The skill needs a local Mac tool. A cloud chat by itself cannot connect to the iPhone.
 
-Updating the Mac connector may require reconnecting: macOS can deny the updated executable access to a pairing saved by the old one. Your iPhone recordings are unaffected, and the update does not automatically delete saved pairings. Keep a working installation until you are ready to reconnect.
+The bundled Mac connector is ad-hoc signed. macOS may block a replacement executable from using a pairing saved by the previous version. Your iPhone recordings are unaffected, and the update keeps saved pairings. Keep a working installation until you are ready to reconnect.
 
 If the tool reports a Keychain access error, it preserves the saved pairing and does not open a password dialog. Unlock the login keychain if it is locked. If access remains blocked and you choose to reconnect, follow the Skill's targeted forget/reconnect instructions. Do not erase pairings for a network timeout or treat installation as a successful reconnection.
 
 ## For assistants
 
-Use your local skill installation method to add the entire `hyloop/` folder. Keep `SKILL.md` and `scripts/hyloop` together and preserve the executable permission on the Mac tool. [Skill folder](hyloop)
+Use your local skill installation method to add the entire [hyloop folder](hyloop). Preserve the executable permission on `scripts/hyloop`. Follow the [installation guide](hyloop/references/installation.md) and [Skill instructions](hyloop/SKILL.md). Run `scripts/hyloop doctor` to check for version 0.2.4, protocol 3 and automatic phone requests. Display the digits from `connect` immediately, then run `connect --wait SESSION` to check the result.

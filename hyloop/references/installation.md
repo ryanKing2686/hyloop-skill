@@ -1,6 +1,8 @@
 # Installing HyLoop for a local Mac assistant
 
-Core connection needs macOS 14+, the native `scripts/hyloop` binary for the Mac architecture, and a host able to execute it **on the Mac**, not only inside a cloud/Linux sandbox. Do not install models for pairing.
+The 0.2.4 universal connector targets macOS 12 or later on Intel and Apple silicon. Versions 0.2.2 and 0.2.3 target macOS 14 or later. The assistant must run local commands on that Mac, and may have separate system requirements. HyLoop on iPhone requires iOS 18 or later. Four-digit approval requires a phone with the **Connect to Mac** page and pairing protocol 3. Matching app and connector version numbers are unnecessary. No models are required for pairing.
+
+Before a new install, check `sw_vers -productVersion` and `uname -m` on the Mac. For macOS 12–13 use the 0.2.4 universal package. If only an older release is available, explain the version requirement without starting a phone attempt. For an architecture error, use `file` on the installed executable and locate the universal package. A working existing installation can stay in place. Never remove a pairing for an OS, architecture, or network issue.
 
 Use the host's native skill installer/importer when available. Install the entire `hyloop/` folder, not just SKILL.md. Resolve the absolute installed root and invoke its `scripts/hyloop` directly; adding it to PATH or copying it into `~/.local/bin` is unnecessary.
 
@@ -20,8 +22,8 @@ After installation run, with the actual installed absolute path:
 "/ABSOLUTE/INSTALLED/hyloop/scripts/hyloop" doctor
 ```
 
-Verify connector 0.2.2+, `stagedConnection: true`, `pairingProtocol: 3` and `phoneApprovalPairing: true` for the new flow and refresh the host if Skill discovery requires it. A missing binary means a source checkout or incomplete package: obtain the matching release package or build the connector from the HyLoop source with Swift 6; never claim that merely copying Markdown installed the tool. Core `doctor` does not read Keychain or phone data and does not prove permission to discover the LAN.
+For automatic phone requests verify connector 0.2.3+, `automaticApprovalRequest: true`, `stagedConnection: true`, `pairingProtocol: 3` and `phoneApprovalPairing: true`. On 0.2.2 the separate wait call is required to show phone approval. Keep working installations and pairings. A missing binary means a source checkout or incomplete package: obtain the matching release package or build the connector from the HyLoop source with Swift 6; never claim that merely copying Markdown installed the tool. Core `doctor` does not read Keychain or phone data and does not prove permission to discover the LAN.
 
-Then follow **Install and connect an iPhone** in SKILL.md. Do not register MCP or launch digital-self analysis merely because the user requested installation and pairing. Report the installation path, tool readiness, and actual phone connection result separately.
+Then follow **Install and connect an iPhone** in SKILL.md. The existing four-digit iPhone page starts accepting requests when opened. Leave its connection options alone while it is waiting. For a stalled installation on 0.2.2, update the connector along with the instructions when the user wants to upgrade. Updating just the text leaves the old two-step behavior in place. Do not register MCP or launch digital-self analysis merely because the user requested installation and pairing. Report the installation path, tool readiness, and actual phone connection result separately.
 
 References: [Claude Code filesystem skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Claude custom Skill import](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
